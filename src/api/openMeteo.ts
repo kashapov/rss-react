@@ -10,16 +10,18 @@ export class WeatherApiError extends Error {
   }
 }
 
+export interface WeatherSnapshot {
+  tempC: number;
+  code: number;
+  fetchedAt: number;
+}
+
 export interface WeatherResult {
   name: string;
   latitude: number;
   longitude: number;
   units: Units;
-  weather: {
-    tempC: number;
-    code: number;
-    fetchedAt: number;
-  };
+  weather: WeatherSnapshot;
 }
 
 interface GeocodingResponse {
@@ -51,6 +53,37 @@ async function readJson<T>(response: Response): Promise<T> {
   return (await response.json()) as T;
 }
 
+export async function fetchWeatherSnapshot(
+  latitude: number,
+  longitude: number,
+  units: Units,
+  signal: AbortSignal,
+): Promise<WeatherSnapshot> {
+  const forecastUrl = new URL(FORECAST_URL);
+  forecastUrl.searchParams.set('latitude', String(latitude));
+  forecastUrl.searchParams.set('longitude', String(longitude));
+  forecastUrl.searchParams.set('current', 'temperature_2m,weather_code');
+  forecastUrl.searchParams.set('temperature_unit', units === 'imperial' ? 'fahrenheit' : 'celsius');
+
+  const forecastResponse = await fetch(forecastUrl, { signal });
+  const forecastData = await readJson<ForecastResponse>(forecastResponse);
+  const current = forecastData.current;
+
+  if (
+    !current ||
+    typeof current.temperature_2m !== 'number' ||
+    typeof current.weather_code !== 'number'
+  ) {
+    throw new WeatherApiError('Weather data is missing for this location. Please try again.');
+  }
+
+  return {
+    tempC: toCelsius(current.temperature_2m, units),
+    code: current.weather_code,
+    fetchedAt: Date.now(),
+  };
+}
+
 export async function fetchWeatherForCity(
   city: string,
   units: Units,
@@ -69,33 +102,13 @@ export async function fetchWeatherForCity(
     throw new WeatherApiError(`No location found for "${city}". Check the spelling and try again.`);
   }
 
-  const forecastUrl = new URL(FORECAST_URL);
-  forecastUrl.searchParams.set('latitude', String(place.latitude));
-  forecastUrl.searchParams.set('longitude', String(place.longitude));
-  forecastUrl.searchParams.set('current', 'temperature_2m,weather_code');
-  forecastUrl.searchParams.set('temperature_unit', units === 'imperial' ? 'fahrenheit' : 'celsius');
-
-  const forecastResponse = await fetch(forecastUrl, { signal });
-  const forecastData = await readJson<ForecastResponse>(forecastResponse);
-  const current = forecastData.current;
-
-  if (
-    !current ||
-    typeof current.temperature_2m !== 'number' ||
-    typeof current.weather_code !== 'number'
-  ) {
-    throw new WeatherApiError('Weather data is missing for this location. Please try again.');
-  }
+  const weather = await fetchWeatherSnapshot(place.latitude, place.longitude, units, signal);
 
   return {
     name: place.name,
     latitude: place.latitude,
     longitude: place.longitude,
     units,
-    weather: {
-      tempC: toCelsius(current.temperature_2m, units),
-      code: current.weather_code,
-      fetchedAt: Date.now(),
-    },
+    weather,
   };
 }

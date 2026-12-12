@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
+import { SavedLocations } from './components/SavedLocations';
 import { WeatherCard } from './components/WeatherCard';
+import { useSavedLocations } from './hooks/useSavedLocations';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import type { Units } from './types';
 import './App.css';
@@ -9,6 +11,7 @@ export function App() {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
   const { submitted, status, result, error, search } = useWeatherSearch();
+  const { locations, addFromResult, remove, refetch, isSaved } = useSavedLocations();
 
   return (
     <main className="app">
@@ -30,8 +33,17 @@ export function App() {
 
         <section className="results-area" aria-labelledby="results-heading">
           <h2 id="results-heading">Result</h2>
-          <WeatherCard submitted={submitted} status={status} result={result} error={error} />
+          <WeatherCard
+            submitted={submitted}
+            status={status}
+            result={result}
+            error={error}
+            onAdd={addFromResult}
+            isSaved={result ? isSaved(result) : false}
+          />
         </section>
+
+        <SavedLocations locations={locations} onRemove={remove} onRefetch={refetch} />
       </div>
     </main>
   );

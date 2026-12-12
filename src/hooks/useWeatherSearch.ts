@@ -40,6 +40,9 @@ export function useWeatherSearch() {
 
     void fetchWeatherForCity(submitted.city, submitted.units, controller.signal)
       .then((weather) => {
+        if (controller.signal.aborted) {
+          return;
+        }
         setResult(weather);
         setStatus('success');
       })

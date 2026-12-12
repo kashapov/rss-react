@@ -25,3 +25,12 @@
 - **Concepts explained:** `useEffect` + AbortController; trigger state vs request lifecycle; setting request UI state from the event, not synchronously inside the effect; typed API errors without noisy console output.
 - **Skills used:** /review
 - **TODO:** Feature 4 saved list + reducer; Feature 5 `useLocalStorage`; Features 7–8.
+
+## 2026-12-12 — Feature 4: saved locations + reducer
+
+- **Did:** Pure `savedLocationsReducer` (add/remove/refetch lifecycle); `useSavedLocations` with per-item refetch via `useEffect` + AbortController map; `SavedLocations` / `SavedLocationItem`; Add on `WeatherCard`; `fetchWeatherSnapshot` for coordinate refetch; reducer unit tests + App add/remove test. After `/review`: ignore aborted successes in `.then` (search + saved refetch); keep cached temp visible while refreshing; single empty state in `WeatherCard`.
+- **Options considered:** State tool already decided (`useReducer`); refetch in click handler vs `useEffect` (task Feature 6).
+- **Decision & justification:** `refetch_requested` sets `loading`; an effect watches loading items and fetches by coordinates so cleanup/abort stay consistent with search fetches.
+- **Concepts explained:** Pure reducers; in-flight request tracking with a ref; deriving “already saved” from coordinates.
+- **Skills used:** /review
+- **TODO:** Feature 5 `useLocalStorage`; Features 7–8.
