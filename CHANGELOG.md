@@ -16,3 +16,12 @@
 - **Concepts explained:** Controlled inputs; lifting state; related state as one object; form `preventDefault` + submit button.
 - **Skills used:** /review
 - **TODO:** Feature 3+6 fetch/loading/error; Features 4–5, 7–8.
+
+## 2026-12-12 — Feature 3+6: fetch via useEffect
+
+- **Did:** Open-Meteo geocoding + forecast API module; custom `useWeatherSearch` hook — submit sets loading + `submitted`, `useEffect` fetches with AbortController cleanup; loading / human-readable error / success UI in `WeatherCard`; temps normalized to `tempC` and formatted for metric/imperial; Vitest mocks for success and not-found. After `/review`: loading UI only for `status === 'loading'`; validate forecast `temperature_2m` / `weather_code` are numbers before use.
+- **Options considered:** Fetch in submit handler vs `useEffect` (task requires effects for search); sync `setState` at effect start vs set loading in the submit event (oxlint `set-state-in-effect`); keep logic in `App` vs extract `useWeatherSearch`.
+- **Decision & justification:** Submit sets loading and trigger state; the effect owns the network work and cleanup so stale responses cannot update state after unmount or a newer search. Hook keeps `App` thin and lint-clean.
+- **Concepts explained:** `useEffect` + AbortController; trigger state vs request lifecycle; setting request UI state from the event, not synchronously inside the effect; typed API errors without noisy console output.
+- **Skills used:** /review
+- **TODO:** Feature 4 saved list + reducer; Feature 5 `useLocalStorage`; Features 7–8.

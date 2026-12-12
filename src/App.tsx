@@ -1,21 +1,14 @@
 import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
-import type { SubmittedSearch, Units } from './types';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import type { Units } from './types';
 import './App.css';
 
 export function App() {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
-  const [submitted, setSubmitted] = useState<SubmittedSearch | null>(null);
-
-  function handleSearch() {
-    const trimmed = city.trim();
-    if (trimmed === '') {
-      return;
-    }
-    setSubmitted({ city: trimmed, units });
-  }
+  const { submitted, status, result, error, search } = useWeatherSearch();
 
   return (
     <main className="app">
@@ -29,13 +22,15 @@ export function App() {
             units={units}
             onCityChange={setCity}
             onUnitsChange={setUnits}
-            onSearch={handleSearch}
+            onSearch={() => {
+              search(city, units);
+            }}
           />
         </section>
 
         <section className="results-area" aria-labelledby="results-heading">
           <h2 id="results-heading">Result</h2>
-          <WeatherCard submitted={submitted} />
+          <WeatherCard submitted={submitted} status={status} result={result} error={error} />
         </section>
       </div>
     </main>
