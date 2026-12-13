@@ -9,22 +9,26 @@ interface SavedLocationItemProps {
 
 export function SavedLocationItem({ location, onRemove, onRefetch }: SavedLocationItemProps) {
   const isLoading = location.status === 'loading';
+  const errorMessage =
+    location.status === 'error' ? (location.error ?? 'Could not refresh weather.') : null;
 
   return (
-    <li className="saved-item">
+    <li className={`saved-item${isLoading ? ' saved-item--loading' : ''}`}>
       <div className="saved-item__body">
         <h3 className="saved-item__name">{location.name}</h3>
         {location.weather ? (
           <p className="saved-item__temp">
             {formatTemperature(location.weather.tempC, location.units)}
           </p>
-        ) : null}
-        {isLoading ? <p className="saved-item__status">Refreshing…</p> : null}
-        {location.status === 'error' ? (
-          <p className="saved-item__error" role="alert">
-            {location.error ?? 'Could not refresh weather.'}
-          </p>
-        ) : null}
+        ) : (
+          <p className="saved-item__temp saved-item__temp--placeholder">—</p>
+        )}
+        <p className="saved-item__status" aria-live="polite">
+          {isLoading ? 'Refreshing…' : '\u00A0'}
+        </p>
+        <p className="saved-item__error" role={errorMessage ? 'alert' : undefined}>
+          {errorMessage ?? '\u00A0'}
+        </p>
         <p className="saved-item__meta">Units: {location.units}</p>
       </div>
       <div className="saved-item__actions">

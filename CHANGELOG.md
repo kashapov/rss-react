@@ -34,3 +34,12 @@
 - **Concepts explained:** Pure reducers; in-flight request tracking with a ref; deriving “already saved” from coordinates.
 - **Skills used:** /review
 - **TODO:** Feature 5 `useLocalStorage`; Features 7–8.
+
+## 2026-12-12 — Feature 5: useLocalStorage persistence
+
+- **Did:** Custom `useLocalStorage` (read initial once + `persist` writer); wire into `useSavedLocations` with reducer as runtime source of truth; normalize stored payloads (drop corrupt rows, clear in-flight `loading` on reload); unit tests for storage/normalize + App remount restore test. After `/review`: reserved error slot (no layout jump); validate `weather` shape; skip `persist` when LS JSON is unchanged.
+- **Options considered:** Second `useState` inside storage vs reducer-as-source + persist effect; write-only persist avoids `setState` in effects.
+- **Decision & justification:** Reducer stays the source of truth; `useLocalStorage` hydrates once and persists after each locations change so reload keeps the saved list without duplicating app state.
+- **Concepts explained:** Custom hooks; lazy `useReducer` init; sanitizing persisted data before hydrate.
+- **Skills used:** /review
+- **TODO:** Feature 7 Error Boundary; Feature 8 broader coverage / testing strategy.
