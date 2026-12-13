@@ -17,10 +17,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
-  // Project Pages: https://<user>.github.io/rss-react/task-1-weather/
-  // Base applies only on build so local `pnpm dev` still serves from `/`.
-  base: command === 'build' ? '/rss-react/task-1-weather/' : '/',
+export default defineConfig({
   plugins: [react()],
   test: {
     globals: true,
@@ -40,4 +37,4 @@ export default defineConfig(({ command }) => ({
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
     },
   },
-}));
+});

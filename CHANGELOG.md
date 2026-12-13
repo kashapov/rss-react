@@ -63,8 +63,8 @@
 
 ## 2026-12-13 — Deploy: GitHub Pages
 
-- **Did:** Chose GitHub Pages for hosting; set Vite production `base` to `/rss-react/task-1-weather/`; workflow publishes into `gh-pages` under that folder with `keep_files` so later tasks can sit beside it; root `pages/index.html` lists deployed tasks.
-- **Options considered:** GitHub Pages vs Vercel vs Netlify; URL naming — module branch name vs product topic vs `task-N` vs hybrid `task-N-topic`. Criteria: one repo for Tasks 1–8, stable links across tasks, readable PR URLs, no conflict with course rules (deploy + link only).
-- **Decision & justification:** GitHub Pages — keep everything in one place with the repository. Hybrid paths (`task-1-weather`, then `task-2-routing`, …) plus an index at `/rss-react/` so each task keeps its own URL.
-- **Concepts explained:** Vite `base` for project Pages subpaths; multi-folder `gh-pages` publish that does not wipe earlier tasks.
-- **TODO:** Pages source = branch `gh-pages`; push branch; open PR into `functional-components` with live link.
+- **Did:** First used a custom `gh-pages` deploy with hybrid paths; then switched to the course template workflow `.github/workflows/pages.yml` on `main` (triggered after CI on `functional-components_*`). Removed custom `deploy-pages.yml`, `pages/index.html`, and the hard-coded Vite `base`.
+- **Options considered:** Custom hybrid URLs (`task-1-weather`) vs official module paths (`functional-components`); branch `gh-pages` vs Pages build type `workflow`. Criteria: align with the starter, one repo for Tasks 1–8, stable per-module URLs.
+- **Decision & justification:** GitHub Pages via the official course `pages.yml` — keep deploy as the template intended; module URL `…/functional-components/`.
+- **Concepts explained:** `workflow_run` after CI; `configure-pages` + `--base` per module; Pages source must be GitHub Actions.
+- **TODO:** Enable Pages build type = GitHub Actions; push; update PR deployment link to `…/functional-components/`.
