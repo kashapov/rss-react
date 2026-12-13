@@ -52,3 +52,11 @@
 - **Concepts explained:** Class-only Error Boundaries; `getDerivedStateFromError` vs `componentDidCatch`; throwing during render to demo the boundary.
 - **Skills used:** /review
 - **TODO:** Feature 8 coverage thresholds + remaining behavior tests.
+
+## 2026-12-13 — Feature 8: tests & coverage
+
+- **Did:** Confirmed Vitest thresholds (statements/lines ≥80%, branches/functions ≥50%); added API unit tests, temperature util tests, saved-location Refresh flow, imperial search display; network stays mocked via Vitest `fetch` stubs.
+- **Options considered:** What to cover with RTL vs pure unit tests; Vitest mocks vs MSW for the network.
+- **Decision & justification:** Keep user-visible flows in RTL (search/save/refresh/persist/error boundary) and pure logic in unit tests (reducer, `useLocalStorage`, Open-Meteo helpers, temperature) with Vitest `fetch` mocks — stable, no real network, matches how the app is graded.
+- **Concepts explained:** Coverage thresholds vs meaningful tests; mocking at the `fetch` boundary.
+- **TODO:** Deploy + PR into `functional-components`.
