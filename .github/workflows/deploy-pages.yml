@@ -1,0 +1,39 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [functional-components_kashapov]
+  workflow_dispatch:
+
+# Publishes to branch `gh-pages` under /task-1-weather/ and keeps other task folders.
+# Repo Settings → Pages → Source: Deploy from branch → gh-pages / (root).
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Stage Pages site
+        run: |
+          mkdir -p site/task-1-weather
+          cp -R dist/. site/task-1-weather/
+          cp pages/index.html site/index.html
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          keep_files: true

@@ -60,3 +60,11 @@
 - **Decision & justification:** Keep user-visible flows in RTL (search/save/refresh/persist/error boundary) and pure logic in unit tests (reducer, `useLocalStorage`, Open-Meteo helpers, temperature) with Vitest `fetch` mocks — stable, no real network, matches how the app is graded.
 - **Concepts explained:** Coverage thresholds vs meaningful tests; mocking at the `fetch` boundary.
 - **TODO:** Deploy + PR into `functional-components`.
+
+## 2026-12-13 — Deploy: GitHub Pages
+
+- **Did:** Chose GitHub Pages for hosting; set Vite production `base` to `/rss-react/task-1-weather/`; workflow publishes into `gh-pages` under that folder with `keep_files` so later tasks can sit beside it; root `pages/index.html` lists deployed tasks.
+- **Options considered:** GitHub Pages vs Vercel vs Netlify; URL naming — module branch name vs product topic vs `task-N` vs hybrid `task-N-topic`. Criteria: one repo for Tasks 1–8, stable links across tasks, readable PR URLs, no conflict with course rules (deploy + link only).
+- **Decision & justification:** GitHub Pages — keep everything in one place with the repository. Hybrid paths (`task-1-weather`, then `task-2-routing`, …) plus an index at `/rss-react/` so each task keeps its own URL.
+- **Concepts explained:** Vite `base` for project Pages subpaths; multi-folder `gh-pages` publish that does not wipe earlier tasks.
+- **TODO:** Pages source = branch `gh-pages`; push branch; open PR into `functional-components` with live link.
