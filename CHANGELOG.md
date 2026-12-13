@@ -43,3 +43,12 @@
 - **Concepts explained:** Custom hooks; lazy `useReducer` init; sanitizing persisted data before hydrate.
 - **Skills used:** /review
 - **TODO:** Feature 7 Error Boundary; Feature 8 broader coverage / testing strategy.
+
+## 2026-12-13 — Feature 7: Error Boundary
+
+- **Did:** Class `ErrorBoundary` with fallback UI + `console.error` in `componentDidCatch`; `ThrowErrorButton` demo trigger inside the boundary; Try again reset; styles; unit tests for catch / log / recover. After `/review`: drop redundant `declare state`; move Throw into a bottom `<details>`; keep the page title outside the boundary.
+- **Options considered:** Where the boundary sits (title outside vs wrap all of `main`); Throw button placement (top vs bottom `<details>`); how to declare class `state`.
+- **Decision & justification:** Boundary wraps the interactive dashboard so a thrown render error shows fallback instead of a blank page, while the title stays visible; demo trigger lives in a collapsed details block at the bottom so it does not dominate the UI.
+- **Concepts explained:** Class-only Error Boundaries; `getDerivedStateFromError` vs `componentDidCatch`; throwing during render to demo the boundary.
+- **Skills used:** /review
+- **TODO:** Feature 8 coverage thresholds + remaining behavior tests.

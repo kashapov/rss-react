@@ -365,6 +365,70 @@ body {
   cursor: default;
 }
 
+.throw-error {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.5rem;
+  background: #f8fafc;
+}
+
+.throw-error__summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.throw-error__button {
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #c45c54;
+  border-radius: 0.45rem;
+  background: #fdeceb;
+  color: #8f1f1b;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.throw-error__button:hover {
+  background: #f9d4d0;
+}
+
+.error-boundary {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid #f0b4ae;
+  border-radius: var(--radius);
+  background: #fdeceb;
+  box-shadow: var(--shadow);
+}
+
+.error-boundary__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  color: #8f1f1b;
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+.error-boundary__message {
+  margin: 0 0 0.9rem;
+  color: #8f1f1b;
+}
+
+.error-boundary button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #8f1f1b;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #8f1f1b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @media (max-width: 520px) {
   .search-bar button {
     width: 100%;
