@@ -1,46 +1,42 @@
 import { useEffect } from 'react';
-import { Link, Outlet, useSearchParams } from 'react-router-dom';
+import { Outlet, useSearchParams } from 'react-router-dom';
+import { CharacterCatalogPanel } from '../components/CharacterCatalogPanel.tsx';
 import layout from '../layout/AppLayout.module.css';
-import ui from '../styles/ui.module.css';
+import { buildCatalogSearch, parsePageParam } from '../utils/catalogSearchParams.ts';
 
-/**
- * Catalog shell: list panel (Feature 3/5 next) + nested Outlet for detail (Feature 4).
- * Ensures `page` is always present in the URL (task FAQ).
- */
+/** Catalog shell: URL-synced list/search + nested Outlet for detail. */
 export function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const page = parsePageParam(searchParams.get('page'));
+  const search = searchParams.get('search') ?? '';
+  const queryString = buildCatalogSearch(page, search);
 
   useEffect(() => {
-    if (searchParams.has('page')) {
+    const rawPage = searchParams.get('page');
+    if (rawPage === String(page) && rawPage !== null) {
       return;
     }
-    const next = new URLSearchParams(searchParams);
-    next.set('page', '1');
-    setSearchParams(next, { replace: true });
-  }, [searchParams, setSearchParams]);
+    setSearchParams(buildCatalogSearch(page, search), { replace: true });
+  }, [page, search, searchParams, setSearchParams]);
 
-  const page = searchParams.get('page') ?? '1';
-  const search = searchParams.get('search') ?? '';
+  function updateCatalog(nextPage: number, nextSearch: string) {
+    setSearchParams(buildCatalogSearch(nextPage, nextSearch));
+  }
 
   return (
     <main className={layout.main}>
       <div className={layout.catalogShell}>
-        <section className={layout.panel} aria-label="Character list">
-          <p className={layout.eyebrow}>Catalog</p>
-          <h1 className={layout.panelTitle}>Characters</h1>
-          <p className={ui.muted}>
-            List + search land in the next slice. URL now: page={page}
-            {search ? `, search=${search}` : ''}.
-          </p>
-          <p>
-            <Link
-              className={`${ui.button} ${ui.buttonGhost}`}
-              to={{ pathname: '/character/1', search: searchParams.toString() }}
-            >
-              Try detail placeholder
-            </Link>
-          </p>
-        </section>
+        <CharacterCatalogPanel
+          page={page}
+          search={search}
+          queryString={queryString}
+          onSearchSubmit={(nextSearch) => {
+            updateCatalog(1, nextSearch);
+          }}
+          onPageChange={(nextPage) => {
+            updateCatalog(nextPage, search);
+          }}
+        />
         <aside className={layout.panel} aria-label="Character details">
           <p className={layout.eyebrow}>Details</p>
           <Outlet />

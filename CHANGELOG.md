@@ -33,6 +33,14 @@
 - **Concepts explained:** Tokens/reset stay global; layout/UI classes scoped with `*.module.css`.
 - **TODO:** Feature 3+5 list + search in URL; Feature 4 real detail fetch.
 
+## 2026-12-16 — List + URL search/pagination
+
+- **Did:** Character list fetch via `src/api/characters.ts` (`useCharacters` + AbortController); search submit writes `search` and resets `page=1`; pagination Previous/Next synced to URL; list links keep query for detail route; pure helpers + smoke tests with mocked fetch.
+- **Options considered:** Search-on-type vs submit; where to put fetch (hook vs page). Criteria: URL as source of truth, stale-response safety, testability.
+- **Decision & justification:** Search on submit (clear URL updates); fetch in `useCharacters` with abort + stale snapshot loading — same AbortController habit as Task 1. API module named `characters.ts` (resource-oriented; can refactor later if needed).
+- **Concepts explained:** Derive loading from stale snapshot (avoid sync setState in effect); CSS Modules for catalog UI; keep `page` always in the query string.
+- **TODO:** Feature 4 detail fetch + loading/close; expand Feature 8 tests.
+
 ## 2026-12-16 — E2E strategy (deferred)
 
 - **Did:** Nothing in code — scheduling only.
