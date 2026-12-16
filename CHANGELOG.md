@@ -1,1 +1,42 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-16 — Router choice
+
+- **Did:** Chose stack direction for Task 2+; no feature code yet.
+- **Options considered:** React Router vs TanStack Router; if RR — declarative vs data. Criteria: familiarity at work, how widely teammates understand it, fit with later client state (Zustand). Reading: `docs/router.md`, `docs/TASK.md` decision points.
+- **Decision & justification:** React Router in declarative mode — used at work and more people know it; Zustand later for the same reason (familiar, lighter to maintain).
+- **Concepts explained:** RR vs TanStack API surface; declarative vs data mode; library paths (RR/Zustand/TQ vs TanStack stack vs RTK).
+- **TODO:** URL schema for page / search / selected character; then layout + routes.
+
+## 2026-12-16 — URL schema
+
+- **Did:** Locked URL shape for list + detail; no feature code yet.
+- **Options considered:** path+query vs path segments vs all-query. Criteria: shareability, master-detail via Outlet, reset page on search, familiarity. Reading: `docs/router.md` (URL values, useParams, useSearchParams).
+- **Decision & justification:** `/character/:id?page=&search=` (list without selection: `/?page=&search=`) — closer to resource-style URLs like on work projects.
+- **Concepts explained:** SPA routes are not REST, but putting the resource id in the path is a common REST-like URL habit; page/search stay as query filters.
+- **TODO:** Approve layout/routes slice (Outlet, About, 404, nav), then implement.
+
+## 2026-12-16 — Layout, About, 404
+
+- **Did:** Installed `react-router-dom`; declarative `BrowserRouter` + nested routes; `AppLayout` nav; `HomePage` catalog shell with detail `Outlet` and `page` default; About + 404; smoke route tests.
+- **Options considered:** Layout tree with two-level Outlet vs flat pages. Criteria from prior URL/router decisions.
+- **Decision & justification:** Nested layout as approved — list shell + child `character/:id`, About/404 as siblings under shared nav.
+- **Concepts explained:** Pathless layout route; keep query on Close via `to={{ pathname, search }}`; never bypass router with raw `<a href>` for in-app nav.
+- **TODO:** Style polish (separate commit); Feature 3+5 list + search; Feature 4 detail fetch.
+- **Note:** Review cleanup — detail smoke link keeps current searchParams; DetailEmptyState inlined in `App.tsx`; no further CSS file split.
+
+## 2026-12-16 — UI polish (Task 1-like) + CSS Modules
+
+- **Did:** Shared design tokens (DM Sans, teal accent, soft gradient bg); sticky header; component styles via CSS Modules; global file kept for `:root` + reset only.
+- **Options considered:** Global CSS (Task 1 style) vs CSS Modules vs global+BEM. Criteria: collisions, overrides, familiarity, deadline.
+- **Decision & justification:** CSS Modules — usual work approach; avoids class collisions and accidental overrides. Look stays Task 1-like; style commit separate from layout feat.
+- **Concepts explained:** Tokens/reset stay global; layout/UI classes scoped with `*.module.css`.
+- **TODO:** Feature 3+5 list + search in URL; Feature 4 real detail fetch.
+
+## 2026-12-16 — E2E strategy (deferred)
+
+- **Did:** Nothing in code — scheduling only.
+- **Options considered:** Decide E2E scope + Page Object vs inline now vs before Feature 9. Reading: Playwright intro; TASK.md decision points.
+- **Decision & justification:** Deferred by student — revisit at Feature 9 (before writing Playwright specs); does not block earlier features.
+- **Concepts explained:** Decision is required before E2E implementation, not before routing/layout slices.
+- **TODO:** At Feature 9 — choose journeys + Page Object vs inline, then implement.

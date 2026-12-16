@@ -1,11 +1,37 @@
 import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { MemoryRouter } from 'react-router-dom';
+import { AppRoutes } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+describe('App routes', () => {
+  it('renders the catalog home heading', () => {
+    render(
+      <MemoryRouter initialEntries={['/?page=1']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('heading', { name: /characters/iu })).toBeInTheDocument();
+  });
+
+  it('renders the about page', () => {
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('heading', { name: /about/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /rs school react/iu })).toHaveAttribute(
+      'href',
+      'https://rs.school/courses/reactjs',
+    );
+  });
+
+  it('renders the 404 page for unknown routes', () => {
+    render(
+      <MemoryRouter initialEntries={['/does-not-exist']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('heading', { name: /404/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /back to home/iu })).toBeInTheDocument();
   });
 });
