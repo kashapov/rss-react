@@ -49,6 +49,14 @@
 - **Concepts explained:** Nested Outlet already mounts detail; Close navigates to `/` with preserved search params.
 - **TODO:** Expand Feature 8 (pagination behavior tests, coverage); E2E later.
 
+## 2026-12-17 — Unit tests (Feature 8)
+
+- **Did:** Behavior tests for pagination, search→page 1, open/close detail, empty/error paths; API unit tests; shared fetch stub; coverage ≥ thresholds (~97% statements).
+- **Options considered:** What to assert (user-visible flows vs internals). Criteria: TASK Feature 8 — routing, pagination, detail; mock network; meet coverage bar.
+- **Decision & justification:** RTL + userEvent on real routes with mocked fetch; pure API tests for 404/empty and errors — enough for the bar without testing implementation details.
+- **Concepts explained:** Separate list vs detail URL in mocks (`/character?` vs `/character/:id`); coverage thresholds in `vite.config.ts`.
+- **TODO:** E2E decision (step 14) then Playwright.
+
 ## 2026-12-16 — E2E strategy (deferred)
 
 - **Did:** Nothing in code — scheduling only.
