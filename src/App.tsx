@@ -5,6 +5,7 @@ import { CharacterDetailPage } from './pages/CharacterDetailPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import ui from './styles/ui.module.css';
+import { getRouterBasename } from './utils/routerBasename.ts';
 
 function DetailEmptyState() {
   return <p className={ui.muted}>Select a character to see details.</p>;
@@ -27,7 +28,7 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={getRouterBasename()}>
       <AppRoutes />
     </BrowserRouter>
   );

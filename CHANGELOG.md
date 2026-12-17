@@ -80,3 +80,11 @@
 - **Decision & justification:** POM as decided; mock API in Playwright routes so CI/local E2E are not blocked by external "Failed to fetch".
 - **Concepts explained:** E2E hits the built app; POM keeps specs as journeys; route mocking isolates network without changing production code.
 - **TODO:** Deploy + SPA fallback; PR into `routing`.
+
+## 2026-12-17 — Deploy readiness (Pages /routing/)
+
+- **Did:** `BrowserRouter` `basename` from `import.meta.env.BASE_URL` so deep links work under course Pages (`…/routing/`). Documented that SPA fallback `404.html` is produced by the course `pages.yml` on `main` when the `routing_*` CI push succeeds (copies module `index.html` → site `404.html`).
+- **Options considered:** Custom deploy workflow vs official course Pages. Criteria: Task 1 experience, SPA reload/deep links, live URL for PR.
+- **Decision & justification:** Stick to course Pages workflow on push of `routing_kashapov`; app-side basename is the required SPA fix for nested URLs.
+- **Concepts explained:** Vite `--base` (set by CI) ↔ React Router `basename`; GH Pages custom 404 serves the SPA for unknown paths.
+- **TODO:** Commit → push branch → wait for CI + Pages; add live link on PR.
