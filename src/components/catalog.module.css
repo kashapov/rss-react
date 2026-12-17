@@ -45,6 +45,12 @@
   background: var(--accent-soft);
 }
 
+.listLinkActive {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
 .avatar {
   width: 2.75rem;
   height: 2.75rem;
@@ -97,4 +103,22 @@
 
 .error {
   color: #9b1c1c;
+}
+
+.detailHero {
+  width: 100%;
+  max-width: 14rem;
+  border-radius: var(--radius);
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.detailMeta {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.detailActions {
+  margin-top: 1rem;
 }

@@ -41,6 +41,14 @@
 - **Concepts explained:** Derive loading from stale snapshot (avoid sync setState in effect); CSS Modules for catalog UI; keep `page` always in the query string.
 - **TODO:** Feature 4 detail fetch + loading/close; expand Feature 8 tests.
 
+## 2026-12-16 — Master-detail
+
+- **Did:** `useCharacter` + detail pane fetch for `/character/:id`; loading/error/success UI; Close keeps list query; selected list item highlight; smoke test for detail beside list.
+- **Options considered:** Reuse list payload vs dedicated detail request. Criteria: URL param as source of truth, loading while details load (Feature 4).
+- **Decision & justification:** Dedicated `fetchCharacter` by id — matches shareable detail URL and required loading state; same abort/stale pattern as the list hook.
+- **Concepts explained:** Nested Outlet already mounts detail; Close navigates to `/` with preserved search params.
+- **TODO:** Expand Feature 8 (pagination behavior tests, coverage); E2E later.
+
 ## 2026-12-16 — E2E strategy (deferred)
 
 - **Did:** Nothing in code — scheduling only.
