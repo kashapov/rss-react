@@ -64,3 +64,19 @@
 - **Decision & justification:** Deferred by student — revisit at Feature 9 (before writing Playwright specs); does not block earlier features.
 - **Concepts explained:** Decision is required before E2E implementation, not before routing/layout slices.
 - **TODO:** At Feature 9 — choose journeys + Page Object vs inline, then implement.
+
+## 2026-12-17 — E2E strategy (decided)
+
+- **Did:** Locked E2E approach before writing Playwright specs; no E2E code yet this step.
+- **Options considered:** Inline specs vs Page Object. Scope: pagination, open/close detail, search, 404 (TASK Feature 9). Reading: Playwright intro + POM docs.
+- **Decision & justification:** Page Object — edits in one place; specs read as user journeys; better as the project grows.
+- **Concepts explained:** POM holds locators/actions; specs stay journey-focused; both styles satisfy the task.
+- **TODO:** Implement Feature 9 with CatalogPage (and light helpers) under `e2e/`; replace example smoke.
+
+## 2026-12-17 — Playwright E2E (Feature 9)
+
+- **Did:** Page Objects (`CatalogPage`, `NotFoundPage`); journeys for pagination, search, open/close detail, 404; removed example smoke; `page.route` API fixture for stable headless runs against `build && preview`.
+- **Options considered:** Live API vs mocked routes in E2E. Criteria: TASK journeys, flake resistance, still testing real SPA routing/UI.
+- **Decision & justification:** POM as decided; mock API in Playwright routes so CI/local E2E are not blocked by external "Failed to fetch".
+- **Concepts explained:** E2E hits the built app; POM keeps specs as journeys; route mocking isolates network without changing production code.
+- **TODO:** Deploy + SPA fallback; PR into `routing`.
