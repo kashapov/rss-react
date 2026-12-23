@@ -51,3 +51,11 @@
 - **Decision & justification:** FakeStore API — loading and error are real states, and in Task 4 `useProductsStore` is swapped for `useQuery` on the same endpoint. If the service is down, the user sees an error screen with a retry button. Tests do not depend on the network: `fetch` is mocked in Vitest, `page.route` in Playwright. `rating` is added to `Product` only if the card shows it. State — a union by `status`; `products` is non-empty only in `success`, `error` is a string only in `error`; the fields are reset explicitly because `set` merges shallowly and an old error or list could leak into the next status.
 - **Concepts explained:** Shallow merge combined with a union type.
 - **TODO:** HTTP errors, repeated `fetchProducts` calls, typing of the response.
+
+## 2026-12-23 — Products store (step 2)
+
+- **Did:** `useProductsStore` with `fetchProducts` and a runtime check of the response. The student supplied the store and seven tests in the chat (as pasted text); the AI reviewed them, inserted them and added the imports, mock data and store reset to the test file.
+- **Options considered:** One malformed product fails the whole catalog or is filtered out; the technical error is shown to the user or a separate text; what a repeated `fetchProducts` does in `loading` and `success`.
+- **Decision & justification:** Fail fast — in production filtering a bad item and logging it to monitoring is better for the buyer, but there is no monitoring here, so seeing a broken contract at once matters more than silently losing products. The store keeps the technical `error` for debugging and tests, the UI shows a clear text with a Retry button. On `success` a repeated call does nothing — the catalog is already in the store, and coming back to the page runs the effect again, so the check saves an API call.
+- **Concepts explained:** `fetch` does not reject on HTTP errors (`response.ok`); `set` accepts a partial object, so a typed `setProductsState(next: ProductsState)` lets the compiler catch a forgotten reset; `response.json()` is `any`, narrowed from `unknown` with type guards.
+- **TODO:** Product list UI (step 3).
