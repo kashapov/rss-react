@@ -1,5 +1,6 @@
 import { useCartStore } from '../store/cartStore';
 import type { Product } from '../store/productsStore';
+import ui from '../styles/ui.module.css';
 import styles from './ProductCard.module.css';
 
 const priceFormatter = new Intl.NumberFormat('en-US', {
@@ -24,7 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {quantity === 0 ? (
         <button
           type="button"
-          className={styles.addButton}
+          className={`${ui.button} ${styles.addButton}`}
           aria-label={`Add to cart: ${product.title}`}
           onClick={() => addItem(product.id)}
         >
@@ -34,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className={styles.controls}>
           <button
             type="button"
-            className={styles.qtyButton}
+            className={`${ui.button} ${ui.buttonGhost}`}
             aria-label={`Decrease quantity: ${product.title}`}
             onClick={() => setQuantity(product.id, quantity - 1)}
           >
@@ -45,7 +46,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </span>
           <button
             type="button"
-            className={styles.qtyButton}
+            className={`${ui.button} ${ui.buttonGhost}`}
             aria-label={`Increase quantity: ${product.title}`}
             onClick={() => addItem(product.id)}
           >
