@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { useProductsStore } from '../store/productsStore';
+import { CartBadge } from './CartBadge';
 import styles from './Layout.module.css';
 
 function getNavLinkClassName({ isActive }: { isActive: boolean }) {
@@ -24,6 +25,7 @@ export function Layout() {
           </NavLink>
           <NavLink to="/cart" className={getNavLinkClassName}>
             Cart
+            <CartBadge />
           </NavLink>
         </nav>
       </header>
