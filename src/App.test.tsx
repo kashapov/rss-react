@@ -1,11 +1,26 @@
 import { render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { useCartStore } from './store/cartStore';
+import { useProductsStore } from './store/productsStore';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
+  beforeEach(() => {
+    useProductsStore.setState({ status: 'idle', products: [], error: null });
+    useCartStore.setState({ items: {} });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve([]) })),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('renders the starting heading and catalog', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /mini-shop/iu })).toBeInTheDocument();
+    expect(await screen.findByText(/no products/iu)).toBeInTheDocument();
   });
 });
