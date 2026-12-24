@@ -83,3 +83,19 @@
 - **Decision & justification:** Short Task 2 names (`--border`, `--surface`, `--text`) to avoid duplicates. Hardcoded colours become variables right away, so the dark theme switches through one block and nothing has to be hunted down later. Same look as Task 2, so both projects follow one guide. `h2` on the page between `h1` and the card's `h3`, so screen readers get no skipped level. (Decisions given by the student in the chat.)
 - **Concepts explained:** `<output>` has the implicit role `status`, so role-based tests keep working. The student checked the app in the browser (20 cards, a 360px screen, error and Retry) and recorded a "+" click in React DevTools Profiler: only the clicked `ProductCard` rendered. In the student's words, `CatalogPage` stays grey because it subscribes only to `useProductsStore`, while the click changes only `useCartStore`, and its parent `App` did not update either.
 - **TODO:** Router and layout (step 4); keyboard focus on the card (polish step).
+
+## 2026-12-24 — Router and layout (step 4)
+
+- **Did:** Agreed the routes and what the layout holds. No code for this step yet.
+- **Options considered:** `react-router` 8 vs `react-router-dom` 7 from Task 2; `HashRouter` in `main.tsx` or inside `App`; unknown address — 404 page, redirect or nothing; what belongs to the layout and what to pages. Reading: React Router "Upgrading from v7", declarative routing.
+- **Decision & justification:** `react-router` 8 — for three declarative routes the API barely changes, and it is one current package without the `react-router-dom` wrapper. `HashRouter` in `main.tsx`, only `Routes` in `App`, so tests wrap `App` in `MemoryRouter` with `initialEntries` and open any route. A `NotFoundPage` with a link to the catalog, so the user understands what happened instead of a silent redirect. Layout holds the `h1`, navigation, later `CartBadge` (visible on every page, survives navigation) and the theme switch; pages hold only their content. Routes: `/` → `CatalogPage`, `/cart` → `CartPage` with "−", "+" and "Remove", anything else → `NotFoundPage`. (Decisions given by the student in the chat.)
+- **Concepts explained:** none new.
+- **TODO:** Cart page states — next entry.
+
+## 2026-12-24 — Routing skeleton (step 4a)
+
+- **Did:** `Layout`, `NotFoundPage`, a `CartPage` stub, routes in `App`, `HashRouter` in `main.tsx`, four route tests. The student supplied the code in the chat (as pasted text); the AI reviewed it and saved it. First push: CI and the GitHub Pages deploy passed, the student checked the live page.
+- **Options considered:** Who loads the catalog when `/#/cart` is opened directly — each page, the layout or something shared; what the cart shows while products load or fail, and how that differs from an empty cart.
+- **Decision & justification:** `Layout` calls `fetchProducts` on mount — it is mounted on every route, so a reload on the cart still loads products, and `CartBadge` can count the total later; the store guard prevents an extra request. Empty `items` shows the empty cart with a link to the catalog at once, no catalog needed; items present while the catalog is `idle`/`loading` show loading; `error` shows a clear message with Retry to get titles and prices. `CatalogPage` keeps its own `fetchProducts` call as well: it stays self-sufficient in its tests and reloads products by itself when the user returns from the cart after an error; the store guard rules out an extra request otherwise. (Decisions given by the student in the chat.)
+- **Concepts explained:** `NavLink` to `/` is matched exactly even without `end` — checked by removing it, the test stays green.
+- **TODO:** Cart page (step 4b).
