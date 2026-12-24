@@ -1,12 +1,9 @@
 import { useCartStore } from '../store/cartStore';
 import type { Product } from '../store/productsStore';
 import ui from '../styles/ui.module.css';
+import { formatPrice } from '../utils/formatPrice';
 import styles from './ProductCard.module.css';
-
-const priceFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-});
+import { QuantityControl } from './QuantityControl';
 
 interface ProductCardProps {
   product: Product;
@@ -21,7 +18,7 @@ export function ProductCard({ product }: ProductCardProps) {
     <article className={styles.card}>
       <img className={styles.image} src={product.image} alt={product.title} />
       <h3 className={styles.title}>{product.title}</h3>
-      <p className={styles.price}>{priceFormatter.format(product.price)}</p>
+      <p className={styles.price}>{formatPrice(product.price)}</p>
       {quantity === 0 ? (
         <button
           type="button"
@@ -32,27 +29,13 @@ export function ProductCard({ product }: ProductCardProps) {
           Add to cart
         </button>
       ) : (
-        <div className={styles.controls}>
-          <button
-            type="button"
-            className={`${ui.button} ${ui.buttonGhost}`}
-            aria-label={`Decrease quantity: ${product.title}`}
-            onClick={() => setQuantity(product.id, quantity - 1)}
-          >
-            -
-          </button>
-          <span className={styles.quantity} aria-live="polite">
-            {quantity}
-          </span>
-          <button
-            type="button"
-            className={`${ui.button} ${ui.buttonGhost}`}
-            aria-label={`Increase quantity: ${product.title}`}
-            onClick={() => addItem(product.id)}
-          >
-            +
-          </button>
-        </div>
+        <QuantityControl
+          quantity={quantity}
+          productTitle={product.title}
+          onDecrease={() => setQuantity(product.id, quantity - 1)}
+          onIncrease={() => addItem(product.id)}
+          className={styles.controls}
+        />
       )}
     </article>
   );

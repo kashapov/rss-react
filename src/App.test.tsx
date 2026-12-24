@@ -40,7 +40,7 @@ describe('App routes', () => {
     );
     expect(await screen.findByRole('heading', { level: 2, name: /cart/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /cart/iu })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: /catalog/iu })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Catalog' })).not.toHaveAttribute('aria-current');
     await waitFor(() => {
       expect(vi.mocked(globalThis.fetch)).toHaveBeenCalledTimes(1);
     });

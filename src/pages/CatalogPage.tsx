@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
+import { ErrorAlert } from '../components/ErrorAlert';
 import { ProductList } from '../components/ProductList';
 import { useProductsStore } from '../store/productsStore';
-import ui from '../styles/ui.module.css';
 
 export function CatalogPage() {
   const status = useProductsStore((state) => state.status);
@@ -15,22 +15,20 @@ export function CatalogPage() {
   return (
     <section aria-labelledby="catalog-heading">
       <h2 id="catalog-heading">Catalog</h2>
+
       {(status === 'idle' || status === 'loading') && <output>Loading products...</output>}
+
       {status === 'error' && (
-        <div role="alert">
-          <p>Could not load products. Please try again.</p>
-          <button
-            type="button"
-            className={ui.button}
-            onClick={() => {
-              void fetchProducts();
-            }}
-          >
-            Retry
-          </button>
-        </div>
+        <ErrorAlert
+          message="Could not load products. Please try again."
+          onRetry={() => {
+            void fetchProducts();
+          }}
+        />
       )}
+
       {status === 'success' && products.length === 0 && <p>No products available.</p>}
+
       {status === 'success' && products.length > 0 && <ProductList products={products} />}
     </section>
   );

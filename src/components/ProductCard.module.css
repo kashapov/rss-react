@@ -33,12 +33,4 @@
 
 .controls {
   margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.quantity {
-  min-width: 1.5rem;
-  text-align: center;
 }
