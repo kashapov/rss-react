@@ -59,3 +59,19 @@
 - **Decision & justification:** Fail fast — in production filtering a bad item and logging it to monitoring is better for the buyer, but there is no monitoring here, so seeing a broken contract at once matters more than silently losing products. The store keeps the technical `error` for debugging and tests, the UI shows a clear text with a Retry button. On `success` a repeated call does nothing — the catalog is already in the store, and coming back to the page runs the effect again, so the check saves an API call.
 - **Concepts explained:** `fetch` does not reject on HTTP errors (`response.ok`); `set` accepts a partial object, so a typed `setProductsState(next: ProductsState)` lets the compiler catch a forgotten reset; `response.json()` is `any`, narrowed from `unknown` with type guards.
 - **TODO:** Product list UI (step 3).
+
+## 2026-12-24 — Component tree and subscriptions (step 3)
+
+- **Did:** Agreed the components for the catalog and what each one subscribes to. No code for this step yet.
+- **Options considered:** Asked as open questions: who calls `fetchProducts` and shows loading/error/empty; whether the list or the card reads the quantity and what re-renders on "+"; what the card shows for 0 and 2; how a screen reader tells 20 buttons apart. Reading: React "Thinking in React", Zustand selectors.
+- **Decision & justification:** `CatalogPage` calls `fetchProducts` in `useEffect`, shows loading, error with Retry and the empty catalog, and does not subscribe to the cart. `ProductList` gets products through props and has no subscription. `ProductCard` subscribes only to its own quantity and the actions. `CartBadge` in the header uses `useCartSummary()`. So "+" re-renders one card and the badge: for the other 19 cards the selector returns the same number. Quantity 0 shows "Add to cart", more shows a "−", number, "+" control; going from 1 to 0 removes the item. Buttons get an `aria-label` with the product title, which also gives stable role-based queries in tests. (Pasted into the chat by the student.)
+- **Concepts explained:** none new; the student applied the selector comparison to the tree.
+- **TODO:** Closed in the next entry.
+
+## 2026-12-24 — Product card (step 3a)
+
+- **Did:** `ProductCard` with a CSS Module and two tests. The student supplied the component, styles and tests in the chat (as pasted text); the AI reviewed them, added the imports and saved them in `src/components`.
+- **Options considered:** Button names for voice control; keyboard focus after "Add to cart" disappears — now or later; "Remove" on the card or on the cart page; CSS Modules vs one shared file. Reading: WCAG "Label in Name".
+- **Decision & justification:** Names start with the visible text, `Add to cart: <title>`, so voice control matches them. "Remove" goes to the cart page to keep catalog cards light; on a card, going from 1 to 0 already removes the item. CSS Modules as in Task 2, with colours in CSS variables, so the dark theme only swaps variables. Focus — Deferred by student to the polish step: it would move to "+" after adding and back to "Add to cart" after removing, through a ref. (Pasted into the chat by the student.)
+- **Concepts explained:** Measured with React `Profiler` on 20 cards: with the quantity selector a click re-renders one card, with `useCartStore()` without a selector it re-renders all 20.
+- **TODO:** Keyboard focus (polish step); base styles close to Task 2; `ProductList` and `CatalogPage`.
