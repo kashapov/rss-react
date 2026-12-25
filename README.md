@@ -12,6 +12,34 @@ A pre-configured starter for **Task 3** of the RS School React course (AI era). 
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## State Management: Context vs Zustand
+
+**How often the value changes and who reads it.** Theme changes rarely and is read by a single component
+(`ThemeToggle` in the header), while cart state (`items`) changes on every add, increment, decrement, or
+remove and is read across 20 `ProductCard` components, `CartBadge`, and `CartPage` rows.
+
+**What re-renders.** If `items` lived in React Context, every consumer subscribing to that context would
+re-render on each update - clicking `+` on one product would re-render all 20 cards - whereas in React
+DevTools Profiler with Zustand selector subscriptions (`state => state.items[product.id] ?? 0`), only the
+clicked card and `CartBadge` re-render.
+
+**Why `useMemo` is not enough for the cart.** Wrapping the context value in `useMemo` would not solve this
+for the cart, because `items` gets a new object reference on every cart update, so the memoized value still
+changes and notifies all consumers (for theme, `useMemo` plus stable `children` works because theme rarely
+changes and the 20 cards do not consume `ThemeContext`).
+
+**What else the store gives.** Beyond fine-grained selector subscriptions, Zustand gives us:
+
+- built-in `persist` middleware for `localStorage` persistence with `partialize`, `version`, and custom
+  `merge` validation;
+- direct `getState()`/`setState()` access outside React components for clean unit tests;
+- no extra provider wrapper around the app.
+
+**Why theme stays in Context.** Keeping theme in React Context instead of adding another Zustand store avoids
+pulling a simple UI preference into an external state library: theme changes rarely, only `ThemeToggle`
+subscribes to it, and built-in React Context handles it cleanly with no extra re-renders for the rest of the
+tree.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →

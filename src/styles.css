@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e8eef4, #0f1720);
+  --bg-accent: light-dark(#d5e4f0, #162838);
+  --bg-accent-alt: light-dark(#dfe9e8, #132a2a);
+  --surface: light-dark(#ffffff, #17212b);
+  --image-surface: #ffffff;
+  --text: light-dark(#15202b, #e8eef4);
+  --muted: light-dark(#5b6b7c, #9fb0c2);
+  --border: light-dark(#c5d0dc, #2a3948);
+  --border-strong: light-dark(#9aafc2, #3e5368);
+  --accent: light-dark(#0d6e6e, #2bb3b3);
+  --accent-hover: light-dark(#0a5858, #3ac7c7);
+  --accent-soft: light-dark(#e3f3f3, #173336);
+  --on-accent: light-dark(#ffffff, #081c1c);
+  --focus-ring: light-dark(rgb(13 110 110 / 28%), rgb(43 179 179 / 35%));
+  --radius: 0.75rem;
+  --shadow:
+    0 1px 2px light-dark(rgb(21 32 43 / 4%), rgb(0 0 0 / 30%)),
+    0 8px 24px light-dark(rgb(21 32 43 / 6%), rgb(0 0 0 / 40%));
+  --font: 'DM Sans', 'Segoe UI', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--bg-accent), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, var(--bg-accent-alt), transparent 55%), var(--bg);
+  font-family: var(--font);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
