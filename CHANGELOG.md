@@ -141,3 +141,10 @@
 - **Concepts explained:** Explained by the student: React compares the context value with `Object.is`, so a new object on every provider render re-renders all consumers; `useCallback` for `toggleTheme` and `useMemo` for the value prevent this. Checked: jsdom in this project has no `window.matchMedia`. Also explained by the student: product cards do not re-render on a theme change, because `App` does not re-render and `children` stays the same reference. Measured: one click renders `ThemeToggle` once more, `Layout` and the 20 cards zero times. Checked in Chromium on the build: all system/saved combinations, reload, cart page, no horizontal overflow at 360 and 320 px, text contrast at least 4.5:1 in both themes.
 - **Follow-up:** `ThemeToggle` had no base `.button` class, so it showed the default browser border and no shared focus ring; fixed, with a fixed size so the menu does not move when the icon changes. A test in `App.test.tsx` checks the button inside the header and fails if it is removed or moved out.
 - **TODO:** The rationale for Context vs store (step 8).
+
+## 2026-12-25 — Context vs store rationale (step 8)
+
+- **Did:** Added the section "State Management: Context vs Zustand" to `README.md`. (Text given by the student in the chat, the AI added only the markdown.)
+- **Options considered:** `README.md` or `CHANGELOG.md`. Criteria: where a reviewer finds the text faster. Questions for the text: how often each value changes, how many components read it, what re-renders, why `useMemo` does not help, what else the store gives. Reading: `docs/context-api.md`, `docs/state-management.md`.
+- **Decision & justification:** `README.md` — a reviewer sees it at once on the repository page, while in a long `CHANGELOG.md` the rationale is easy to lose. Theme is in Context because it changes rarely, has one reader, and a simple UI preference does not need an external state library; the cart is in the store because it changes on every click and many components read it.
+- **Concepts explained:** Measured with 20 cards: one click on "+" re-renders 1 card and `CartBadge` with Zustand, and all 20 cards with a memoized context value.
