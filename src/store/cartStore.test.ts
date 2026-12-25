@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { useCartStore } from './cartStore';
+import { CART_STORAGE_KEY, useCartStore } from './cartStore';
 
 beforeEach(() => {
   useCartStore.setState({ items: {} });
+  localStorage.clear();
 });
 
 describe('useCartStore - addItem', () => {
@@ -87,5 +88,65 @@ describe('useCartStore - clearCart', () => {
     useCartStore.getState().addItem(2);
     useCartStore.getState().clearCart();
     expect(useCartStore.getState().items).toEqual({});
+  });
+});
+
+describe('useCartStore - persistence', () => {
+  it('saves only items to localStorage when cart changes', () => {
+    useCartStore.getState().addItem(1);
+    useCartStore.getState().setQuantity(2, 3);
+
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    expect(raw).not.toBeNull();
+    expect(JSON.parse(raw ?? '{}')).toEqual({
+      state: { items: { 1: 1, 2: 3 } },
+      version: 1,
+    });
+  });
+
+  it('rehydrates valid cart items from localStorage', async () => {
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({ state: { items: { 1: 2, 5: 1 } }, version: 1 }),
+    );
+
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({ 1: 2, 5: 1 });
+  });
+});
+
+describe('useCartStore - damaged storage', () => {
+  it('handles broken JSON, null state, arrays, and invalid items safely', async () => {
+    localStorage.setItem(CART_STORAGE_KEY, 'abc');
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({});
+
+    useCartStore.setState({ items: { 7: 7 } });
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ state: null, version: 1 }));
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({});
+
+    useCartStore.setState({ items: { 7: 7 } });
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify({ state: { items: null }, version: 1 }));
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({});
+
+    useCartStore.setState({ items: { 7: 7 } });
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({ state: { items: [5, 6] }, version: 1 }),
+    );
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({});
+
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({
+        state: { items: { 1: 2, 2: -5, 3: 1.5, abc: 4, 0: 1, 4: '2' } },
+        version: 1,
+      }),
+    );
+    await useCartStore.persist.rehydrate();
+    expect(useCartStore.getState().items).toEqual({ 1: 2 });
   });
 });

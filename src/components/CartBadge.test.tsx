@@ -78,6 +78,13 @@ describe('CartBadge loading and navigation', () => {
     expect(screen.getByText(', summary unavailable')).toBeInTheDocument();
   });
 
+  it('shows 0 and $0.00 when cart is empty even while catalog is loading', () => {
+    useProductsStore.setState({ status: 'loading', products: [] });
+    render(<CartBadge />);
+    expect(screen.getByText('(0) · $0.00')).toBeInTheDocument();
+    expect(screen.getByText(', 0 items, $0.00')).toBeInTheDocument();
+  });
+
   it('keeps cart summary visible when navigating between Catalog and Cart', async () => {
     const user = userEvent.setup();
     useCartStore.setState({ items: { 1: 1, 2: 1 } });
