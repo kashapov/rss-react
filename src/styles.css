@@ -1,19 +1,23 @@
 :root {
-  --bg: #e8eef4;
-  --bg-accent: #d5e4f0;
-  --bg-accent-alt: #dfe9e8;
-  --surface: #ffffff;
-  --text: #15202b;
-  --muted: #5b6b7c;
-  --border: #c5d0dc;
-  --border-strong: #9aafc2;
-  --accent: #0d6e6e;
-  --accent-hover: #0a5858;
-  --accent-soft: #e3f3f3;
-  --on-accent: #ffffff;
-  --focus-ring: rgb(13 110 110 / 28%);
+  color-scheme: light dark;
+  --bg: light-dark(#e8eef4, #0f1720);
+  --bg-accent: light-dark(#d5e4f0, #162838);
+  --bg-accent-alt: light-dark(#dfe9e8, #132a2a);
+  --surface: light-dark(#ffffff, #17212b);
+  --image-surface: #ffffff;
+  --text: light-dark(#15202b, #e8eef4);
+  --muted: light-dark(#5b6b7c, #9fb0c2);
+  --border: light-dark(#c5d0dc, #2a3948);
+  --border-strong: light-dark(#9aafc2, #3e5368);
+  --accent: light-dark(#0d6e6e, #2bb3b3);
+  --accent-hover: light-dark(#0a5858, #3ac7c7);
+  --accent-soft: light-dark(#e3f3f3, #173336);
+  --on-accent: light-dark(#ffffff, #081c1c);
+  --focus-ring: light-dark(rgb(13 110 110 / 28%), rgb(43 179 179 / 35%));
   --radius: 0.75rem;
-  --shadow: 0 1px 2px rgb(21 32 43 / 4%), 0 8px 24px rgb(21 32 43 / 6%);
+  --shadow:
+    0 1px 2px light-dark(rgb(21 32 43 / 4%), rgb(0 0 0 / 30%)),
+    0 8px 24px light-dark(rgb(21 32 43 / 6%), rgb(0 0 0 / 40%));
   --font: 'DM Sans', 'Segoe UI', sans-serif;
   color: var(--text);
   background:
@@ -24,6 +28,14 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,

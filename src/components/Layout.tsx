@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router';
 import { useProductsStore } from '../store/productsStore';
 import { CartBadge } from './CartBadge';
 import styles from './Layout.module.css';
+import { ThemeToggle } from './ThemeToggle';
 
 function getNavLinkClassName({ isActive }: { isActive: boolean }) {
   return isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink;
@@ -19,15 +20,18 @@ export function Layout() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.title}>Mini-shop</h1>
-        <nav className={styles.nav} aria-label="Main navigation">
-          <NavLink to="/" end className={getNavLinkClassName}>
-            Catalog
-          </NavLink>
-          <NavLink to="/cart" className={getNavLinkClassName}>
-            Cart
-            <CartBadge />
-          </NavLink>
-        </nav>
+        <div className={styles.actions}>
+          <nav className={styles.nav} aria-label="Main navigation">
+            <NavLink to="/" end className={getNavLinkClassName}>
+              Catalog
+            </NavLink>
+            <NavLink to="/cart" className={getNavLinkClassName}>
+              Cart
+              <CartBadge />
+            </NavLink>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
       <main>
         <Outlet />

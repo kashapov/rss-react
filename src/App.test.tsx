@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,8 @@ import { useCartStore } from './store/cartStore';
 import { useProductsStore } from './store/productsStore';
 
 function setupAppTest() {
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
   useProductsStore.setState({ status: 'idle', products: [], error: null });
   useCartStore.setState({ items: {} });
   vi.stubGlobal(
@@ -77,5 +79,19 @@ describe('App navigation', () => {
     expect(await screen.findByText(/no products/iu)).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: /cart/iu }));
     expect(screen.getByRole('heading', { level: 2, name: /cart/iu })).toBeInTheDocument();
+  });
+
+  it('renders theme toggle in the header and switches theme on click', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(/no products/iu)).toBeInTheDocument();
+    const header = screen.getByRole('banner');
+    const toggle = within(header).getByRole('button', { name: /switch to dark theme/iu });
+    await user.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 });
