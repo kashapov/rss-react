@@ -19,21 +19,23 @@ export function Layout() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Mini-shop</h1>
-        <div className={styles.actions}>
-          <nav className={styles.nav} aria-label="Main navigation">
-            <NavLink to="/" end className={getNavLinkClassName}>
-              Catalog
-            </NavLink>
-            <NavLink to="/cart" className={getNavLinkClassName}>
-              Cart
-              <CartBadge />
-            </NavLink>
-          </nav>
-          <ThemeToggle />
+        <div className={styles.headerInner}>
+          <h1 className={styles.title}>Mini-shop</h1>
+          <div className={styles.actions}>
+            <nav className={styles.nav} aria-label="Main navigation">
+              <NavLink to="/" end className={getNavLinkClassName}>
+                Catalog
+              </NavLink>
+              <NavLink to="/cart" className={getNavLinkClassName}>
+                Cart
+                <CartBadge />
+              </NavLink>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
-      <main>
+      <main className={styles.main}>
         <Outlet />
       </main>
     </div>

@@ -7,10 +7,10 @@ import { useCartStore } from './store/cartStore';
 import { useProductsStore } from './store/productsStore';
 
 function setupAppTest() {
-  localStorage.clear();
-  delete document.documentElement.dataset.theme;
   useProductsStore.setState({ status: 'idle', products: [], error: null });
   useCartStore.setState({ items: {} });
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve([]) })),
